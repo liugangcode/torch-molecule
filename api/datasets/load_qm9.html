@@ -362,33 +362,6 @@
 </section>
 <section id="reference">
 <h2>Reference<a class="headerlink" href="#reference" title="Link to this heading">¶</a></h2>
-<dl class="py function">
-<dt class="sig sig-object py" id="torch_molecule.datasets.load_qm9">
-<span class="sig-name descname"><span class="pre">load_qm9</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'torchmol_data'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_cols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['gap']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_local_data_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/datasets/load_hf_dataset.html#load_qm9"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.load_qm9" title="Link to this definition">¶</a></dt>
-<dd><p>Deprecated: use <code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;qm9&quot;,</span> <span class="pre">targets=[&quot;gap&quot;])</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>local_dir</strong> (<em>str</em><em>, </em><em>default=&quot;torchmol_data&quot;</em>) – Directory used to cache downloaded files. Existing files are reused.</p></li>
-<li><p><strong>target_cols</strong> (<em>list</em><em> of </em><em>str</em><em>, </em><em>default=</em><em>[</em><em>'gap'</em><em>]</em>) – Target columns to select, in the desired output order.</p></li>
-<li><p><strong>return_local_data_path</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Also return the cache directory.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>dataset</strong> (<em>SMILESDataset</em>) – <code class="docutils literal notranslate"><span class="pre">data</span></code> is a list of canonical SMILES. <code class="docutils literal notranslate"><span class="pre">target</span></code> is a NumPy array of shape
-<code class="docutils literal notranslate"><span class="pre">(n_molecules,</span> <span class="pre">n_targets)</span></code>, with <code class="docutils literal notranslate"><span class="pre">NaN</span></code> for missing measurements.</p></li>
-<li><p><strong>local_dir</strong> (<em>str, optional</em>) – The cache directory, returned alongside <code class="docutils literal notranslate"><span class="pre">dataset</span></code> only when
-<code class="docutils literal notranslate"><span class="pre">return_local_data_path=True</span></code>.</p></li>
-</ul>
-</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="../../dataset.html#torch_molecule.datasets.constant.SMILESDataset" title="torch_molecule.datasets.constant.SMILESDataset"><em>SMILESDataset</em></a></p>
-</dd>
-</dl>
-</dd></dl>
-
 <p>See <a class="reference internal" href="../../dataset.html"><span class="doc">Datasets</span></a> for caching, custom data, and train/test splits.</p>
 </section>
 </section>

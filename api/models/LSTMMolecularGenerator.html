@@ -358,37 +358,6 @@
 <p><a class="reference internal" href="#lstmmoleculargenerator-example"><span class="std std-ref">Examples</span></a> · <a class="reference internal" href="#lstmmoleculargenerator-methods"><span class="std std-ref">Methods</span></a></p>
 <section id="constructor">
 <h2>Constructor<a class="headerlink" href="#constructor" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LSTMMolecularGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_task</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0002</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_lr_scheduler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_norm_clip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'LSTMMolecularGenerator'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/lstm/modeling_lstm.html#LSTMMolecularGenerator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator" title="Link to this definition">¶</a></dt>
-<dd><p>LSTM-based molecular generator.</p>
-<p>This generator implements an LSTM architecture for molecular generation.
-When conditions (y values) are provided during training, they are used to initialize the hidden
-and cell states of the LSTM.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_task</strong> (<em>int</em><em>, </em><em>default=0</em>) – Number of tasks for conditional generation (0 means unconditional generation).</p></li>
-<li><p><strong>max_len</strong> (<em>int</em><em>, </em><em>default=100</em>) – Maximum length of the SMILES strings.</p></li>
-<li><p><strong>num_layer</strong> (<em>int</em><em>, </em><em>default=3</em>) – Number of LSTM layers.</p></li>
-<li><p><strong>hidden_size</strong> (<em>int</em><em>, </em><em>default=512</em>) – Dimension of hidden states in LSTM.</p></li>
-<li><p><strong>dropout</strong> (<em>float</em><em>, </em><em>default=0.2</em>) – Dropout probability for regularization.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>default=128</em>) – Batch size for training.</p></li>
-<li><p><strong>epochs</strong> (<em>int</em><em>, </em><em>default=10000</em>) – Maximum number of training epochs.</p></li>
-<li><p><strong>learning_rate</strong> (<em>float</em><em>, </em><em>default=0.0002</em>) – Learning rate for optimizer.</p></li>
-<li><p><strong>weight_decay</strong> (<em>float</em><em>, </em><em>default=0.0</em>) – L2 regularization factor.</p></li>
-<li><p><strong>use_lr_scheduler</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Whether to use learning rate scheduler.</p></li>
-<li><p><strong>scheduler_factor</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Factor by which to reduce learning rate when using scheduler (if True).</p></li>
-<li><p><strong>scheduler_patience</strong> (<em>int</em><em>, </em><em>default=5</em>) – Number of epochs with no improvement after which learning rate will be reduced (if True).</p></li>
-<li><p><strong>grad_norm_clip</strong> (<em>Optional</em><em>[</em><em>float</em><em>]</em><em>, </em><em>default=None</em>) – Maximum norm for gradient clipping. None means no clipping.</p></li>
-<li><p><strong>verbose</strong> (<em>str</em><em>, </em><em>default=&quot;none&quot;</em>) – Whether to display progress info. Options are: “none”, “progress_bar”, “print_statement”. If any other, “none” is automatically chosen.</p></li>
-<li><p><strong>device</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>torch.device</em><em>, </em><em>str</em><em>]</em><em>]</em><em>, </em><em>default=None</em>) – Device to run the model on (CPU or GPU).</p></li>
-<li><p><strong>model_name</strong> (<em>str</em><em>, </em><em>default=&quot;LSTMMolecularGenerator&quot;</em>) – Name identifier for the model.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="example">
 <span id="lstmmoleculargenerator-example"></span><h2>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
@@ -540,57 +509,15 @@ and cell states of the LSTM.</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator.fit" title="torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator.generate" title="torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator.generate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate</span></code></a></p></td>
-<td><p>Generate molecules using LSTM.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 <p>For shared checkpoint and parameter operations, see <a class="reference internal" href="../base.html"><span class="doc">Base Modules</span></a>.</p>
 <section id="fit">
 <h3>fit<a class="headerlink" href="#fit" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator.fit">
-<span class="sig-prename descclassname"><span class="pre">LSTMMolecularGenerator.</span></span><span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_train</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/lstm/modeling_lstm.html#LSTMMolecularGenerator.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator.fit" title="Link to this definition">¶</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X_train</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
-<li><p><strong>y_train</strong> (<em>List</em><em> | </em><em>ndarray</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator" title="torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator"><em>LSTMMolecularGenerator</em></a></p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="generate">
 <h3>generate<a class="headerlink" href="#generate" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator.generate">
-<span class="sig-prename descclassname"><span class="pre">LSTMMolecularGenerator.</span></span><span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/lstm/modeling_lstm.html#LSTMMolecularGenerator.generate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.lstm.modeling_lstm.LSTMMolecularGenerator.generate" title="Link to this definition">¶</a></dt>
-<dd><p>Generate molecules using LSTM.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>labels</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>List</em><em>[</em><em>List</em><em>]</em><em>, </em><em>np.ndarray</em><em>]</em><em>]</em>) – Target property values for conditional generation.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em>) – Number of molecules to generate.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Generated molecules as SMILES strings.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List[str]</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 </section>
 </section>

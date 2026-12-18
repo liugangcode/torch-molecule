@@ -358,57 +358,6 @@
 <p><a class="reference internal" href="#defogmoleculargenerator-example"><span class="std std-ref">Examples</span></a> · <a class="reference internal" href="#defogmoleculargenerator-methods"><span class="std std-ref">Methods</span></a></p>
 <section id="constructor">
 <h2>Constructor<a class="headerlink" href="#constructor" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DeFoGMolecularGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_mlp_dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transition</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'marginal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_distortion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'polydec'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_train</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_features_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'rrwp'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rrwp_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rdb</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'general'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rdb_crit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'p_x1_g_xt'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">guidance_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0002</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_clip_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_lr_scheduler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'DeFoGMolecularGenerator'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/defog/modeling_defog.html#DeFoGMolecularGenerator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator" title="Link to this definition">¶</a></dt>
-<dd><p>This generator implements the Discrete Flow Graph Model (DeFoG) for (multi-conditional and unconditional) molecular generation.
-It uses a flow matching approach with a graph transformer backbone.</p>
-<p class="rubric">References</p>
-<ul class="simple">
-<li><p>DeFoG: A Discrete Flow Model for Graph Generation. ICML 2025.
-(<a class="reference external" href="https://openreview.net/forum?id=KPRIwWhqAZ">https://openreview.net/forum?id=KPRIwWhqAZ</a>)</p></li>
-<li><p>Implementation based on: <a class="reference external" href="https://github.com/manuelmlmadeira/DeFoG">https://github.com/manuelmlmadeira/DeFoG</a></p></li>
-</ul>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_layer</strong> (<em>int</em><em>, </em><em>default=6</em>) – Number of transformer layers</p></li>
-<li><p><strong>hidden_mlp_dims</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>int</em><em>]</em><em>, </em><em>default={'X': 256</em><em>, </em><em>'E': 128</em><em>, </em><em>'y': 128} if None</em>) – Hidden dimensions for MLP layers in X (node dim), E (edge dim), and y (property dim) components</p></li>
-<li><p><strong>hidden_dims</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em><em>, </em><em>default={'dx': 256</em><em>, </em><em>'de': 64</em><em>, </em><em>'dy': 64</em><em>, </em><em>'n_head': 8</em><em>, </em><em>'dim_ffX': 256</em><em>, </em><em>'dim_ffE': 128</em><em>, </em><em>'dim_ffy': 128} if None</em>) – Hidden dimensions for transformer components including attention heads and feed-forward layers
-Keys: ‘dx’ (node dim), ‘de’ (edge dim), ‘dy’ (property dim), ‘n_head’ (number of attention heads), ‘dim_ffX’ (feed-forward dim for node features), ‘dim_ffE’ (feed-forward dim for edge features), ‘dim_ffy’ (feed-forward dim for property features)</p></li>
-<li><p><strong>transition</strong> (<em>str</em><em>, </em><em>default='marginal'</em>) – Transition type for flow matching.
-Options: ‘marginal’, ‘absorbing’, ‘uniform’, ‘absorbfirst’, ‘argmax’, ‘edge_marginal’, ‘node_marginal’</p></li>
-<li><p><strong>time_distortion</strong> (<em>str</em><em>, </em><em>default=&quot;polydec&quot;</em>) – Time distortion schedule used during training/sampling.
-Options: ‘identity’, ‘cos’, ‘revcos’, ‘polyinc’, ‘polydec’</p></li>
-<li><p><strong>lambda_train</strong> (<em>List</em><em>[</em><em>float</em><em>]</em><em>, </em><em>default=</em><em>[</em><em>5.0</em><em>, </em><em>1.0</em><em>] </em><em>if None</em>) – Loss weights: [edge_loss_weight, property_loss_weight]</p></li>
-<li><p><strong>extra_features_type</strong> (<em>str</em><em>, </em><em>default='rrwp'</em>) – Extra feature type.
-Options: ‘rrwp’, ‘rrwp_double’, ‘rrwp_only’, ‘rrwp_comp’, ‘cycles’, ‘eigenvalues’, ‘all’</p></li>
-<li><p><strong>rrwp_steps</strong> (<em>int</em><em>, </em><em>default=16</em>) – Number of steps for (R)RWP features</p></li>
-<li><p><strong>sample_steps</strong> (<em>int</em><em>, </em><em>default=500</em>) – Number of sampling steps during generation</p></li>
-<li><p><strong>rdb</strong> (<em>str</em><em>, </em><em>default=&quot;general&quot;</em>) – Rate matrix design (R^db) method.
-Options: ‘general’, ‘marginal’, ‘column’, ‘entry’</p></li>
-<li><p><strong>rdb_crit</strong> (<em>str</em><em>, </em><em>default=&quot;p_x1_g_xt&quot;</em>) – Criterion used by ‘column’/’entry’ designs.
-Options: ‘max_marginal’, ‘x_t’, ‘abs_state’, ‘p_x1_g_xt’, ‘x_1’, ‘p_xt_g_x1’, ‘xhat_t’, ‘first’</p></li>
-<li><p><strong>eta</strong> (<em>float</em><em>, </em><em>default=0</em>) – Stochasticity scaling for R^db (higher = more stochastic)</p></li>
-<li><p><strong>omega</strong> (<em>float</em><em>, </em><em>default=0.1</em>) – Target-guidance scaling for R^tg (higher = stronger guidance)</p></li>
-<li><p><strong>guidance_weight</strong> (<em>float</em><em>, </em><em>default=0.2</em>) – Classifier-free guidance weight during sampling</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>default=128</em>) – Batch size for training</p></li>
-<li><p><strong>epochs</strong> (<em>int</em><em>, </em><em>default=1000</em>) – Number of training epochs</p></li>
-<li><p><strong>learning_rate</strong> (<em>float</em><em>, </em><em>default=0.0002</em>) – Learning rate for optimization</p></li>
-<li><p><strong>grad_clip_value</strong> (<em>Optional</em><em>[</em><em>float</em><em>]</em><em>, </em><em>default=1.0</em>) – Value for gradient clipping (None = no clipping)</p></li>
-<li><p><strong>weight_decay</strong> (<em>float</em><em>, </em><em>default=0.0</em>) – Weight decay for optimization</p></li>
-<li><p><strong>use_lr_scheduler</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Whether to use learning rate scheduler</p></li>
-<li><p><strong>scheduler_factor</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Factor by which to reduce learning rate on plateau</p></li>
-<li><p><strong>scheduler_patience</strong> (<em>int</em><em>, </em><em>default=10</em>) – Number of epochs with no improvement after which learning rate will be reduced</p></li>
-<li><p><strong>task_type</strong> (<em>List</em><em>[</em><em>str</em><em>]</em><em>, </em><em>default=</em><em>[</em><em>]</em>) – List specifying type of each task (‘regression’ or ‘classification’)</p></li>
-<li><p><strong>verbose</strong> (<em>str</em><em>, </em><em>default=&quot;none&quot;</em>) – Whether to display progress info. Options are: “none”, “progress_bar”, “print_statement”. If any other, “none” is automatically chosen.</p></li>
-<li><p><strong>device</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>torch.device</em><em>, </em><em>str</em><em>]</em><em>]</em><em>, </em><em>default=None</em>) – Device to run the model on (CPU or GPU)</p></li>
-<li><p><strong>model_name</strong> (<em>str</em><em>, </em><em>default=&quot;DeFoGMolecularGenerator&quot;</em>) – Name identifier for the model</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="example">
 <span id="defogmoleculargenerator-example"></span><h2>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
@@ -586,67 +535,15 @@ Options: ‘max_marginal’, ‘x_t’, ‘abs_state’, ‘p_x1_g_xt’, ‘x_1
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator.fit" title="torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator.generate" title="torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator.generate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate</span></code></a></p></td>
-<td><p>Generate molecules with specified properties and optional node counts.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 <p>For shared checkpoint and parameter operations, see <a class="reference internal" href="../base.html"><span class="doc">Base Modules</span></a>.</p>
 <section id="fit">
 <h3>fit<a class="headerlink" href="#fit" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator.fit">
-<span class="sig-prename descclassname"><span class="pre">DeFoGMolecularGenerator.</span></span><span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_train</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/defog/modeling_defog.html#DeFoGMolecularGenerator.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator.fit" title="Link to this definition">¶</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X_train</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
-<li><p><strong>y_train</strong> (<em>List</em><em> | </em><em>ndarray</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator" title="torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator"><em>DeFoGMolecularGenerator</em></a></p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="generate">
 <h3>generate<a class="headerlink" href="#generate" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator.generate">
-<span class="sig-prename descclassname"><span class="pre">DeFoGMolecularGenerator.</span></span><span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/defog/modeling_defog.html#DeFoGMolecularGenerator.generate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.defog.modeling_defog.DeFoGMolecularGenerator.generate" title="Link to this definition">¶</a></dt>
-<dd><p>Generate molecules with specified properties and optional node counts.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>labels</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>List</em><em>[</em><em>List</em><em>]</em><em>, </em><em>np.ndarray</em><em>, </em><em>torch.Tensor</em><em>]</em><em>]</em><em>, </em><em>default=None</em>) – Target properties for the generated molecules. Can be provided as:
-- A list of lists for multiple properties
-- A numpy array of shape (batch_size, n_properties)
-- A torch tensor of shape (batch_size, n_properties)
-For single label (properties values), can also be provided as 1D array/tensor.
-If None, generates unconditional samples.</p></li>
-<li><p><strong>num_nodes</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>List</em><em>[</em><em>List</em><em>]</em><em>, </em><em>np.ndarray</em><em>, </em><em>torch.Tensor</em><em>]</em><em>]</em><em>, </em><em>default=None</em>) – Number of nodes for each molecule in the batch. If None, samples from
-the training distribution. Can be provided as:
-- A list of lists
-- A numpy array of shape (batch_size, 1)
-- A torch tensor of shape (batch_size, 1)</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>default=32</em>) – Number of molecules to generate. Only used if labels is None.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>List of generated molecules in SMILES format.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List[str]</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 </section>
 </section>

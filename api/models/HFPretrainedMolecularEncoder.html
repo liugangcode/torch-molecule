@@ -358,63 +358,6 @@
 <p><a class="reference internal" href="#hfpretrainedmolecularencoder-example"><span class="std std-ref">Examples</span></a> · <a class="reference internal" href="#hfpretrainedmolecularencoder-methods"><span class="std std-ref">Methods</span></a></p>
 <section id="constructor">
 <h2>Constructor<a class="headerlink" href="#constructor" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">HFPretrainedMolecularEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">repo_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_bos_eos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'HFPretrainedMolecularEncoder'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/encoder/pretrained/modeling_pretrained.html#HFPretrainedMolecularEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder" title="Link to this definition">¶</a></dt>
-<dd><p>Implements Hugging Face pretrained transformer models as molecular encoders.</p>
-<p>This class provides an interface to use pretrained transformer models from Hugging Face
-as molecular encoders. It handles tokenization and encoding of molecular representations.</p>
-<p>Tested models include:</p>
-<ul>
-<li><p>ChemGPT series (1.2B/19M/4.7M): GPT-Neo based models pretrained on PubChem10M dataset with SELFIES strings.
-Output dimension: 2048.</p>
-<p>repo_id: “ncfrey/ChemGPT-1.2B” (<a class="reference external" href="https://huggingface.co/ncfrey/ChemGPT-1.2B">https://huggingface.co/ncfrey/ChemGPT-1.2B</a>)</p>
-<p>repo_id: “ncfrey/ChemGPT-19M” (<a class="reference external" href="https://huggingface.co/ncfrey/ChemGPT-19M">https://huggingface.co/ncfrey/ChemGPT-19M</a>)</p>
-<p>repo_id: “ncfrey/ChemGPT-4.7M” (<a class="reference external" href="https://huggingface.co/ncfrey/ChemGPT-4.7M">https://huggingface.co/ncfrey/ChemGPT-4.7M</a>)</p>
-</li>
-<li><p>GPT2-ZINC-87M: GPT-2 based model (87M parameters) pretrained on ZINC dataset with ~480M SMILES strings.
-Output dimension: 768.</p>
-<p>repo_id: “entropy/gpt2_zinc_87m” (<a class="reference external" href="https://huggingface.co/entropy/gpt2_zinc_87m">https://huggingface.co/entropy/gpt2_zinc_87m</a>)</p>
-</li>
-<li><p>RoBERTa-ZINC-480M: RoBERTa based model (102M parameters) pretrained on ZINC dataset with ~480M SMILES strings.
-Output dimension: 768.</p>
-<p>repo_id: “entropy/roberta_zinc_480m” (<a class="reference external" href="https://huggingface.co/entropy/roberta_zinc_480m">https://huggingface.co/entropy/roberta_zinc_480m</a>)</p>
-</li>
-<li><p>ChemBERTa series: Available in multiple sizes (77M/10M/5M) and training objectives (MTR/MLM).
-Output dimension: 384.</p>
-<p>repo_id: “DeepChem/ChemBERTa-77M-MTR” (<a class="reference external" href="https://huggingface.co/DeepChem/ChemBERTa-77M-MTR">https://huggingface.co/DeepChem/ChemBERTa-77M-MTR</a>)</p>
-<p>repo_id: “DeepChem/ChemBERTa-77M-MLM” (<a class="reference external" href="https://huggingface.co/DeepChem/ChemBERTa-77M-MLM">https://huggingface.co/DeepChem/ChemBERTa-77M-MLM</a>)</p>
-<p>repo_id: “DeepChem/ChemBERTa-10M-MTR” (<a class="reference external" href="https://huggingface.co/DeepChem/ChemBERTa-10M-MTR">https://huggingface.co/DeepChem/ChemBERTa-10M-MTR</a>)</p>
-<p>repo_id: “DeepChem/ChemBERTa-10M-MLM” (<a class="reference external" href="https://huggingface.co/DeepChem/ChemBERTa-10M-MLM">https://huggingface.co/DeepChem/ChemBERTa-10M-MLM</a>)</p>
-<p>repo_id: “DeepChem/ChemBERTa-5M-MLM” (<a class="reference external" href="https://huggingface.co/DeepChem/ChemBERTa-5M-MLM">https://huggingface.co/DeepChem/ChemBERTa-5M-MLM</a>)</p>
-<p>repo_id: “DeepChem/ChemBERTa-5M-MTR” (<a class="reference external" href="https://huggingface.co/DeepChem/ChemBERTa-5M-MTR">https://huggingface.co/DeepChem/ChemBERTa-5M-MTR</a>)</p>
-</li>
-<li><p>UniKi/bert-base-smiles: BERT model pretrained on SMILES strings.
-Output dimension: 768.</p>
-<p>repo_id: “unikei/bert-base-smiles” (<a class="reference external" href="https://huggingface.co/unikei/bert-base-smiles">https://huggingface.co/unikei/bert-base-smiles</a>)</p>
-</li>
-<li><p>ChemBERTa-zinc-base-v1: RoBERTa model pretrained on ZINC dataset with ~100k SMILES strings.
-Output dimension: 384.</p>
-<p>repo_id: “seyonec/ChemBERTa-zinc-base-v1” (<a class="reference external" href="https://huggingface.co/seyonec/ChemBERTa-zinc-base-v1">https://huggingface.co/seyonec/ChemBERTa-zinc-base-v1</a>)</p>
-</li>
-</ul>
-<p>Other models accessible through the transformers library have not been explicitly tested but may still be compatible with this interface.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>repo_id</strong> (<em>str</em>) – The Hugging Face repository ID of the pretrained model.</p></li>
-<li><p><strong>max_length</strong> (<em>int</em><em>, </em><em>default=128</em>) – Maximum sequence length for tokenization. Longer sequences will be truncated.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>default=128</em>) – Batch size used when encoding multiple molecules.</p></li>
-<li><p><strong>add_bos_eos</strong> (<em>Optional</em><em>[</em><em>bool</em><em>]</em><em>, </em><em>default=None</em>) – Whether to add beginning/end of sequence tokens. If None, models in known_add_bos_eos_list will be set to True.
-The current known_add_bos_eos_list includes: [“entropy/gpt2_zinc_87m”].</p></li>
-<li><p><strong>verbose</strong> (<em>str</em><em>, </em><em>default=&quot;none&quot;</em>) – Whether to display progress info. Options are: “none”, “progress_bar”, “print_statement”. If any other, “none” is automatically chosen.</p></li>
-<li><p><strong>device</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>torch.device</em><em>, </em><em>str</em><em>]</em><em>]</em><em>, </em><em>default=None</em>) – Device to run the model on (CPU or GPU).</p></li>
-<li><p><strong>model_name</strong> (<em>str</em><em>, </em><em>default=&quot;HFPretrainedMolecularEncoder&quot;</em>) – Name identifier for the model instance.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="example">
 <span id="hfpretrainedmolecularencoder-example"></span><h2>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
@@ -506,86 +449,21 @@ The current known_add_bos_eos_list includes: [“entropy/gpt2_zinc_87m”].</p><
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.fit" title="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a></p></td>
-<td><p>Load the pretrained model from HuggingFace.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.encode" title="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.encode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">encode</span></code></a></p></td>
-<td><p>Encode molecules into vector representations.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.load" title="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.load"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code></a></p></td>
-<td><p>The same as fit()</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.load_from_hf" title="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.load_from_hf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_from_hf</span></code></a></p></td>
-<td><p>The same as fit()</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 <p>For shared checkpoint and parameter operations, see <a class="reference internal" href="../base.html"><span class="doc">Base Modules</span></a>.</p>
 <section id="fit">
 <h3>fit<a class="headerlink" href="#fit" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.fit">
-<span class="sig-prename descclassname"><span class="pre">HFPretrainedMolecularEncoder.</span></span><span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/encoder/pretrained/modeling_pretrained.html#HFPretrainedMolecularEncoder.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.fit" title="Link to this definition">¶</a></dt>
-<dd><p>Load the pretrained model from HuggingFace.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder" title="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder"><em>HFPretrainedMolecularEncoder</em></a></p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="encode">
 <h3>encode<a class="headerlink" href="#encode" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.encode">
-<span class="sig-prename descclassname"><span class="pre">HFPretrainedMolecularEncoder.</span></span><span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pt'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/encoder/pretrained/modeling_pretrained.html#HFPretrainedMolecularEncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.encode" title="Link to this definition">¶</a></dt>
-<dd><p>Encode molecules into vector representations.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – List of SMILES strings</p></li>
-<li><p><strong>return_type</strong> (<em>Literal</em><em>[</em><em>&quot;np&quot;</em><em>, </em><em>&quot;pt&quot;</em><em>]</em><em>, </em><em>default=&quot;pt&quot;</em>) – Return type of the representations</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>representations</strong> – Molecular representations</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray or torch.Tensor</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="load">
 <h3>load<a class="headerlink" href="#load" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.load">
-<span class="sig-prename descclassname"><span class="pre">HFPretrainedMolecularEncoder.</span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/encoder/pretrained/modeling_pretrained.html#HFPretrainedMolecularEncoder.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.load" title="Link to this definition">¶</a></dt>
-<dd><p>The same as fit()</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="load-from-hf">
 <h3>load_from_hf<a class="headerlink" href="#load-from-hf" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.load_from_hf">
-<span class="sig-prename descclassname"><span class="pre">HFPretrainedMolecularEncoder.</span></span><span class="sig-name descname"><span class="pre">load_from_hf</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/encoder/pretrained/modeling_pretrained.html#HFPretrainedMolecularEncoder.load_from_hf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder.load_from_hf" title="Link to this definition">¶</a></dt>
-<dd><p>The same as fit()</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 </section>
 </section>

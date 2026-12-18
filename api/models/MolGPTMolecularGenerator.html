@@ -358,44 +358,6 @@
 <p><a class="reference internal" href="#molgptmoleculargenerator-example"><span class="std std-ref">Examples</span></a> · <a class="reference internal" href="#molgptmoleculargenerator-methods"><span class="std std-ref">Methods</span></a></p>
 <section id="constructor">
 <h2>Constructor<a class="headerlink" href="#constructor" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MolGPTMolecularGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_task</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_scaffold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_lstm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lstm_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0003</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adamw_betas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.9,</span> <span class="pre">0.95)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_norm_clip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'MolGPTMolecularGenerator'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/molgpt/modeling_molgpt.html#MolGPTMolecularGenerator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator" title="Link to this definition">¶</a></dt>
-<dd><p>This generator implements the molecular GPT model for generating molecules.</p>
-<p>The model uses a GPT-like architecture to learn the distribution of SMILES strings
-and generate new molecules. It supports conditional generation based on properties
-and/or molecular scaffolds.</p>
-<p class="rubric">References</p>
-<ul class="simple">
-<li><p>MolGPT: Molecular Generation Using a Transformer-Decoder Model. Journal of Chemical
-Information and Modeling. <a class="reference external" href="https://pubs.acs.org/doi/10.1021/acs.jcim.1c00600">https://pubs.acs.org/doi/10.1021/acs.jcim.1c00600</a></p></li>
-<li><p>Code: <a class="reference external" href="https://github.com/devalab/molgpt">https://github.com/devalab/molgpt</a></p></li>
-</ul>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_layer</strong> (<em>int</em><em>, </em><em>default=8</em>) – Number of transformer layers in the model.</p></li>
-<li><p><strong>num_head</strong> (<em>int</em><em>, </em><em>default=8</em>) – Number of attention heads in each transformer layer.</p></li>
-<li><p><strong>hidden_size</strong> (<em>int</em><em>, </em><em>default=256</em>) – Dimension of the hidden representations.</p></li>
-<li><p><strong>max_len</strong> (<em>int</em><em>, </em><em>default=128</em>) – Maximum length of SMILES strings.</p></li>
-<li><p><strong>num_task</strong> (<em>int</em><em>, </em><em>default=0</em>) – Number of property prediction tasks for conditional generation. 0 for unconditional generation.</p></li>
-<li><p><strong>use_scaffold</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Whether to use scaffold conditioning.</p></li>
-<li><p><strong>use_lstm</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Whether to use LSTM for encoding scaffold.</p></li>
-<li><p><strong>lstm_layers</strong> (<em>int</em><em>, </em><em>default=0</em>) – Number of LSTM layers if use_lstm is True.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>default=64</em>) – Batch size for training.</p></li>
-<li><p><strong>epochs</strong> (<em>int</em><em>, </em><em>default=1000</em>) – Number of training epochs.</p></li>
-<li><p><strong>learning_rate</strong> (<em>float</em><em>, </em><em>default=3e-4</em>) – Learning rate for optimizer.</p></li>
-<li><p><strong>adamw_betas</strong> (<em>Tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>, </em><em>default=</em><em>(</em><em>0.9</em><em>, </em><em>0.95</em><em>)</em>) – Beta parameters for AdamW optimizer.</p></li>
-<li><p><strong>weight_decay</strong> (<em>float</em><em>, </em><em>default=0.1</em>) – Weight decay for optimizer.</p></li>
-<li><p><strong>grad_norm_clip</strong> (<em>float</em><em>, </em><em>default=1.0</em>) – Gradient norm clipping value.</p></li>
-<li><p><strong>verbose</strong> (<em>str</em><em>, </em><em>default=&quot;none&quot;</em>) – Whether to display progress info. Options are: “none”, “progress_bar”, “print_statement”. If any other, “none” is automatically chosen.</p></li>
-<li><p><strong>device</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>torch.device</em><em>, </em><em>str</em><em>]</em><em>]</em><em>, </em><em>default=None</em>) – Device to run the model on (CPU or GPU).</p></li>
-<li><p><strong>model_name</strong> (<em>str</em><em>, </em><em>default=&quot;MolGPTMolecularGenerator&quot;</em>) – Name identifier for the model.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="example">
 <span id="molgptmoleculargenerator-example"></span><h2>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
@@ -636,67 +598,15 @@ Information and Modeling. <a class="reference external" href="https://pubs.acs.o
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator.fit" title="torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a></p></td>
-<td><p>Train the MolGPT model on SMILES strings.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator.generate" title="torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator.generate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate</span></code></a></p></td>
-<td><p>Generate molecules using the trained model.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 <p>For shared checkpoint and parameter operations, see <a class="reference internal" href="../base.html"><span class="doc">Base Modules</span></a>.</p>
 <section id="fit">
 <h3>fit<a class="headerlink" href="#fit" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator.fit">
-<span class="sig-prename descclassname"><span class="pre">MolGPTMolecularGenerator.</span></span><span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_train</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_scaffold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/molgpt/modeling_molgpt.html#MolGPTMolecularGenerator.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator.fit" title="Link to this definition">¶</a></dt>
-<dd><p>Train the MolGPT model on SMILES strings.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X_train</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – List of SMILES strings for training</p></li>
-<li><p><strong>y_train</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>float</em><em>]</em><em>]</em>) – Optional list of property values for conditional generation</p></li>
-<li><p><strong>X_scaffold</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>str</em><em>]</em><em>]</em>) – Optional list of scaffold SMILES strings for conditional generation</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>self</strong> – The fitted model</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>MolGPTGenerator</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="generate">
 <h3>generate<a class="headerlink" href="#generate" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator.generate">
-<span class="sig-prename descclassname"><span class="pre">MolGPTMolecularGenerator.</span></span><span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">properties</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaffolds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">starting_token</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'C'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/generator/molgpt/modeling_molgpt.html#MolGPTMolecularGenerator.generate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.generator.molgpt.modeling_molgpt.MolGPTMolecularGenerator.generate" title="Link to this definition">¶</a></dt>
-<dd><p>Generate molecules using the trained model.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>n_samples</strong> (<em>int</em><em>, </em><em>default=10</em>) – Number of molecules to generate</p></li>
-<li><p><strong>properties</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>List</em><em>[</em><em>float</em><em>]</em><em>]</em><em>]</em>) – Property values for conditional generation</p></li>
-<li><p><strong>scaffolds</strong> (<em>Optional</em><em>[</em><em>List</em><em>[</em><em>str</em><em>]</em><em>]</em>) – Scaffold SMILES for conditional generation</p></li>
-<li><p><strong>max_len</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em>) – Maximum length of generated SMILES</p></li>
-<li><p><strong>temperature</strong> (<em>float</em><em>, </em><em>default=1.0</em>) – Sampling temperature</p></li>
-<li><p><strong>top_k</strong> (<em>int</em><em>, </em><em>default=10</em>) – Top-k sampling parameter</p></li>
-<li><p><strong>starting_token</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Starting token for generation (default is ‘C’)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>List of generated SMILES strings</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List[str]</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 </section>
 </section>

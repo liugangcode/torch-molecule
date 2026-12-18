@@ -353,7 +353,7 @@
 <h1>Datasets<a class="headerlink" href="#datasets" title="Link to this heading">¶</a></h1>
 <p>Model inputs are lists of SMILES strings. For supervised prediction, add a
 numerical target array with shape <code class="docutils literal notranslate"><span class="pre">(n_molecules,</span> <span class="pre">n_tasks)</span></code>. Dataset loaders
-return a <a class="reference internal" href="#torch_molecule.datasets.constant.SMILESDataset" title="torch_molecule.datasets.constant.SMILESDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SMILESDataset</span></code></a> with <code class="docutils literal notranslate"><span class="pre">data</span></code>
+return a <code class="xref py py-class docutils literal notranslate"><span class="pre">SMILESDataset</span></code> with <code class="docutils literal notranslate"><span class="pre">data</span></code>
 and <code class="docutils literal notranslate"><span class="pre">target</span></code> attributes; unlabeled datasets have <code class="docutils literal notranslate"><span class="pre">target=None</span></code>.</p>
 <section id="collection-statistics">
 <h2>Collection statistics<a class="headerlink" href="#collection-statistics" title="Link to this heading">¶</a></h2>
@@ -382,7 +382,7 @@ by name, the way scikit-learn’s loaders do:</p>
 </pre></div>
 </div>
 <p>Without <code class="docutils literal notranslate"><span class="pre">return_X_y</span></code> you get a
-<a class="reference internal" href="#torch_molecule.datasets.constant.SMILESDataset" title="torch_molecule.datasets.constant.SMILESDataset"><code class="xref py py-class docutils literal notranslate"><span class="pre">SMILESDataset</span></code></a> that also says what the
+<code class="xref py py-class docutils literal notranslate"><span class="pre">SMILESDataset</span></code> that also says what the
 numbers are:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"qm9"</span><span class="p">,</span> <span class="n">targets</span><span class="o">=</span><span class="p">[</span><span class="s2">"homo"</span><span class="p">,</span> <span class="s2">"lumo"</span><span class="p">,</span> <span class="s2">"gap"</span><span class="p">])</span>
 <span class="n">data</span><span class="o">.</span><span class="n">data</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">data</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">shape</span>     <span class="c1"># SMILES, (133885, 3)</span>
@@ -529,154 +529,6 @@ structures, spectra and images:</p>
 </section>
 <section id="loader-reference">
 <h2>Loader reference<a class="headerlink" href="#loader-reference" title="Link to this heading">¶</a></h2>
-<dl class="py function">
-<dt class="sig sig-object py" id="torch_molecule.datasets.load_dataset">
-<span class="sig-name descname"><span class="pre">load_dataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_X_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop_leaked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/hub.html#load_dataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.load_dataset" title="Link to this definition">¶</a></dt>
-<dd><p>Load a hub dataset: SMILES and their labels.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<em>str</em>) – Dataset name from <code class="docutils literal notranslate"><span class="pre">list_datasets()</span></code>, for example <code class="docutils literal notranslate"><span class="pre">&quot;qm9&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;moleculeace&quot;</span></code>.</p></li>
-<li><p><strong>config</strong> (<em>str</em><em>, </em><em>optional</em>) – Which table, for datasets with several (one per target, assay, or property);
-<code class="docutils literal notranslate"><span class="pre">dataset_info(name)[&quot;tables&quot;]</span></code> lists them. Datasets with one table need none.</p></li>
-<li><p><strong>split</strong> (<em>str</em><em>, </em><em>optional</em>) – A source split such as <code class="docutils literal notranslate"><span class="pre">&quot;train&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;test&quot;</span></code>; default all rows.</p></li>
-<li><p><strong>targets</strong> (<em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Label columns to load; default all of the table’s.</p></li>
-<li><p><strong>return_X_y</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Return <code class="docutils literal notranslate"><span class="pre">(smiles,</span> <span class="pre">target)</span></code> instead of a <code class="docutils literal notranslate"><span class="pre">SMILESDataset</span></code>.</p></li>
-<li><p><strong>scheme</strong> (<em>str</em><em>, </em><em>optional</em>) – For sources with several splits (<code class="docutils literal notranslate"><span class="pre">&quot;scaffold_3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;random_1&quot;</span></code> in WelQrate),
-which one <code class="docutils literal notranslate"><span class="pre">split</span></code> refers to; default the first. Rows it leaves out are not loaded.</p></li>
-<li><p><strong>task_values</strong> (<em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – For tables with one row per measurement and a task column (an assay or target ID):
-the tasks to load, each as one target column. <a class="reference internal" href="#torch_molecule.datasets.task_values" title="torch_molecule.datasets.task_values"><code class="xref py py-func docutils literal notranslate"><span class="pre">task_values()</span></code></a> lists them.</p></li>
-<li><p><strong>columns</strong> (<em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Other source columns to return in <code class="docutils literal notranslate"><span class="pre">dataset.extra</span></code> (identifiers, conditions, dates).</p></li>
-<li><p><strong>include_censored</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Censored labels such as <code class="docutils literal notranslate"><span class="pre">&lt;10</span></code> load as NaN, or as their bound (10) when True.</p></li>
-<li><p><strong>drop_leaked</strong> (<em>bool</em><em>, </em><em>default=True</em>) – A non-train split leaves out molecules that are also in the train split.</p></li>
-<li><p><strong>local_dir</strong> (<em>str</em><em>, </em><em>optional</em>) – Download cache; default <code class="docutils literal notranslate"><span class="pre">$TORCHMOL_DATA</span></code> or <code class="docutils literal notranslate"><span class="pre">~/torchmol_data</span></code>.</p></li>
-<li><p><strong>release</strong> (<em>str</em><em>, </em><em>optional</em>) – Hub release tag (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;v2026.10.31.3&quot;</span></code>) for reproducible results; default the latest.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">data</span></code> holds canonical SMILES (mixture components joined with <code class="docutils literal notranslate"><span class="pre">.</span></code>), <code class="docutils literal notranslate"><span class="pre">target</span></code>
-an (n_molecules, n_targets) array with NaN for missing labels, <code class="docutils literal notranslate"><span class="pre">groups</span></code> the
-structure key of each row, <code class="docutils literal notranslate"><span class="pre">extra</span></code> the requested <code class="docutils literal notranslate"><span class="pre">columns</span></code>, and <code class="docutils literal notranslate"><span class="pre">info</span></code> the
-description, units, readable label names, splits, license, sources, and quality.
-With <code class="docutils literal notranslate"><span class="pre">return_X_y=True</span></code>, <code class="docutils literal notranslate"><span class="pre">(data,</span> <span class="pre">target)</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#torch_molecule.datasets.constant.SMILESDataset" title="torch_molecule.datasets.constant.SMILESDataset">SMILESDataset</a> or tuple</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="torch_molecule.datasets.list_datasets">
-<span class="sig-name descname"><span class="pre">list_datasets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">search</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">domain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">category</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grade</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">access</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">license_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/hub.html#list_datasets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.list_datasets" title="Link to this definition">¶</a></dt>
-<dd><p>Datasets in the hub, optionally filtered.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>search</strong> (<em>str</em><em>, </em><em>optional</em>) – Text to find in a dataset’s name, title, description, config titles, or label
-names, such as <code class="docutils literal notranslate"><span class="pre">&quot;thrombin&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;solubility&quot;</span></code>.</p></li>
-<li><p><strong>domain</strong> (<em>{&quot;small_molecules&quot;</em><em>, </em><em>&quot;polymers&quot;}</em><em>, </em><em>optional</em>)</p></li>
-<li><p><strong>category</strong> (<em>str</em><em>, </em><em>optional</em>) – For example <code class="docutils literal notranslate"><span class="pre">&quot;adme&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;toxicity&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bioactivity&quot;</span></code>.</p></li>
-<li><p><strong>grade</strong> (<em>{&quot;ready&quot;</em><em>, </em><em>&quot;care&quot;</em><em>, </em><em>&quot;caution&quot;</em><em>, </em><em>&quot;unmeasured&quot;}</em><em>, </em><em>optional</em>) – Data-quality grade of the dataset or of any of its configs.</p></li>
-<li><p><strong>access</strong> (<em>{&quot;public&quot;</em><em>, </em><em>&quot;gated&quot;</em><em>, </em><em>&quot;link&quot;}</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">link</span></code> datasets are not redistributed; get them from their original source.</p></li>
-<li><p><strong>license_class</strong> (<em>{&quot;open&quot;</em><em>, </em><em>&quot;share_alike&quot;</em><em>, </em><em>&quot;noncommercial&quot;</em><em>, </em><em>&quot;unverified&quot;}</em><em>, </em><em>optional</em>)</p></li>
-<li><p><strong>local_dir</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>release</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>One summary per dataset: name, title, domain, category, grade, access,
-license class, and its configs.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of dict</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="torch_molecule.datasets.dataset_info">
-<span class="sig-name descname"><span class="pre">dataset_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/hub.html#dataset_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.dataset_info" title="Link to this definition">¶</a></dt>
-<dd><p>Everything the hub knows about a dataset: description, license, original sources,
-quality, and per config its title, splits, and targets with units and readable names.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<em>str</em>)</p></li>
-<li><p><strong>local_dir</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>release</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="torch_molecule.datasets.task_values">
-<span class="sig-name descname"><span class="pre">task_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/hub.html#task_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.task_values" title="Link to this definition">¶</a></dt>
-<dd><p>Task values (assay or target IDs) of a table with one row per measurement, most-measured first.</p>
-<p>Pass some to <code class="docutils literal notranslate"><span class="pre">load_dataset(name,</span> <span class="pre">task_values=[...])</span></code>; each becomes one target column.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<em>str</em>)</p></li>
-<li><p><strong>config</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>local_dir</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>release</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>List</em>[str]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="torch_molecule.datasets.load_table">
-<span class="sig-name descname"><span class="pre">load_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/hub.html#load_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.load_table" title="Link to this definition">¶</a></dt>
-<dd><p>Every column of a table as a <code class="docutils literal notranslate"><span class="pre">pyarrow.Table</span></code> (<code class="docutils literal notranslate"><span class="pre">.to_pandas()</span></code> for a DataFrame).</p>
-<p>For data that is not SMILES and numbers: question and answer text, reactions, mixtures,
-conditions. <code class="docutils literal notranslate"><span class="pre">split</span></code> and <code class="docutils literal notranslate"><span class="pre">scheme</span></code> work as in <a class="reference internal" href="#torch_molecule.datasets.load_dataset" title="torch_molecule.datasets.load_dataset"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_dataset()</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<em>str</em>)</p></li>
-<li><p><strong>config</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>split</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>scheme</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>columns</strong> (<em>Sequence</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>local_dir</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>release</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="torch_molecule.datasets.download_files">
-<span class="sig-name descname"><span class="pre">download_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patterns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/hub.html#download_files"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.download_files" title="Link to this definition">¶</a></dt>
-<dd><p>Download a dataset’s native files (3D structures, spectra, images, archives).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>patterns</strong> (<em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Shell-style patterns such as <code class="docutils literal notranslate"><span class="pre">[&quot;structures/*&quot;]</span></code>; default every file listed in
-<code class="docutils literal notranslate"><span class="pre">dataset_info(name)[&quot;modalities&quot;]</span></code>.</p></li>
-<li><p><strong>name</strong> (<em>str</em>)</p></li>
-<li><p><strong>local_dir</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>release</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Local paths.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>list of str</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="deprecated-loaders">
 <h2>Deprecated loaders<a class="headerlink" href="#deprecated-loaders" title="Link to this heading">¶</a></h2>
@@ -695,25 +547,25 @@ structures removed, identical rows collapsed.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="api/datasets/load_qm9.html#torch_molecule.datasets.load_qm9" title="torch_molecule.datasets.load_qm9"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_qm9</span></code></a></p></td>
+<tr class="row-even"><td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">load_qm9</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;qm9&quot;,</span> <span class="pre">targets=[&quot;gap&quot;])</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/datasets/load_chembl2k.html#torch_molecule.datasets.load_chembl2k" title="torch_molecule.datasets.load_chembl2k"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_chembl2k</span></code></a></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">load_chembl2k</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;chembl2k&quot;)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/datasets/load_broad6k.html#torch_molecule.datasets.load_broad6k" title="torch_molecule.datasets.load_broad6k"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_broad6k</span></code></a></p></td>
+<tr class="row-even"><td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">load_broad6k</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;broad6k&quot;)</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/datasets/load_toxcast.html#torch_molecule.datasets.load_toxcast" title="torch_molecule.datasets.load_toxcast"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_toxcast</span></code></a></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">load_toxcast</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;toxcast&quot;)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/datasets/load_admet.html#torch_molecule.datasets.load_admet" title="torch_molecule.datasets.load_admet"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_admet</span></code></a></p></td>
+<tr class="row-even"><td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">load_admet</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;admet_ai&quot;)</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/datasets/load_gasperm.html#torch_molecule.datasets.load_gasperm" title="torch_molecule.datasets.load_gasperm"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_gasperm</span></code></a></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">load_gasperm</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;polymer_gas_permeability&quot;)</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/datasets/load_zinc250k.html#torch_molecule.datasets.load_zinc250k" title="torch_molecule.datasets.load_zinc250k"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_zinc250k</span></code></a></p></td>
+<tr class="row-even"><td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">load_zinc250k</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">load_dataset(&quot;zinc250k&quot;,</span> <span class="pre">targets=[])</span></code></p></td>
 </tr>
 </tbody>
@@ -724,138 +576,6 @@ structures removed, identical rows collapsed.</p>
 </section>
 <section id="dataset-interface">
 <h2>Dataset interface<a class="headerlink" href="#dataset-interface" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SMILESDataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/constant.html#SMILESDataset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset" title="Link to this definition">¶</a></dt>
-<dd><p>Data class for storing molecular SMILES dataset with input and target data.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>data</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
-<li><p><strong>target</strong> (<em>ndarray</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>target_names</strong> (<em>List</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>groups</strong> (<em>List</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>info</strong> (<em>dict</em>)</p></li>
-<li><p><strong>extra</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><em>list</em><em>] </em><em>| </em><em>None</em>)</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset.data">
-<span class="sig-name descname"><span class="pre">data</span></span><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset.data" title="Link to this definition">¶</a></dt>
-<dd><p>Input data (e.g., list of SMILES strings)</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List[str]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset.target">
-<span class="sig-name descname"><span class="pre">target</span></span><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset.target" title="Link to this definition">¶</a></dt>
-<dd><p>Target property values as 2D numpy array (rows=molecules, cols=targets) or None</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>np.ndarray | None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset.target_names">
-<span class="sig-name descname"><span class="pre">target_names</span></span><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset.target_names" title="Link to this definition">¶</a></dt>
-<dd><p>Name of each target column, when known</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List[str] | None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset.groups">
-<span class="sig-name descname"><span class="pre">groups</span></span><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset.groups" title="Link to this definition">¶</a></dt>
-<dd><p>Structure key per row; rows with the same key are the same molecule</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>List[str] | None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset.info">
-<span class="sig-name descname"><span class="pre">info</span></span><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset.info" title="Link to this definition">¶</a></dt>
-<dd><p>Provenance, units, label kinds, splits, and quality tags for hub datasets</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset.extra">
-<span class="sig-name descname"><span class="pre">extra</span></span><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset.extra" title="Link to this definition">¶</a></dt>
-<dd><p>Other per-row source columns, such as conditions or dates</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Dict[str, list] | None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset.subsample">
-<span class="sig-name descname"><span class="pre">subsample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/constant.html#SMILESDataset.subsample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset.subsample" title="Link to this definition">¶</a></dt>
-<dd><p>Draw a random subset without replacement.</p>
-<p>Intended for local debugging and CI, not as a way to make structure-
-aware splits cheaper. Do not subsample a benchmark (for example QM9)
-because Butina is slow or memory-heavy; that changes what the split
-measures.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>n</strong> (<em>int</em>) – Number of molecules to keep.</p></li>
-<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>default=0</em>) – Random seed.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#torch_molecule.datasets.constant.SMILESDataset" title="torch_molecule.datasets.constant.SMILESDataset"><em>SMILESDataset</em></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.datasets.constant.SMILESDataset.train_test_split">
-<span class="sig-name descname"><span class="pre">train_test_split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">test_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'random'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/torch_molecule/datasets/constant.html#SMILESDataset.train_test_split"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.datasets.constant.SMILESDataset.train_test_split" title="Link to this definition">¶</a></dt>
-<dd><p>Split into train and holdout <code class="docutils literal notranslate"><span class="pre">SMILESDataset</span></code> objects.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>test_size</strong> (<em>float</em><em>, </em><em>default=0.2</em>) – Requested holdout fraction.</p></li>
-<li><p><strong>method</strong> (<em>{&quot;random&quot;</em><em>, </em><em>&quot;scaffold&quot;</em><em>, </em><em>&quot;butina&quot;</em><em>, </em><em>&quot;size&quot;}</em><em>, </em><em>default=&quot;random&quot;</em>) – <code class="docutils literal notranslate"><span class="pre">random</span></code> assigns individual rows, so duplicate structures can
-appear in both splits. <code class="docutils literal notranslate"><span class="pre">groups</span></code> metadata is not used to assign
-rows. <code class="docutils literal notranslate"><span class="pre">scaffold</span></code> holds out unseen Bemis-Murcko scaffolds;
-<code class="docutils literal notranslate"><span class="pre">butina</span></code> holds out
-unseen Taylor-Butina clusters; <code class="docutils literal notranslate"><span class="pre">size</span></code> splits by heavy-atom count.</p></li>
-<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>default=42</em>) – Random seed (used by <code class="docutils literal notranslate"><span class="pre">random</span></code>).</p></li>
-<li><p><strong>**kwargs</strong> – Extra options forwarded to the splitter (<code class="docutils literal notranslate"><span class="pre">use_csk</span></code> for scaffold,
-<code class="docutils literal notranslate"><span class="pre">similarity_cutoff</span></code> for butina, <code class="docutils literal notranslate"><span class="pre">direction</span></code> / <code class="docutils literal notranslate"><span class="pre">mode</span></code> for size).</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>train, holdout</strong> – The second dataset is intended as validation data for <code class="docutils literal notranslate"><span class="pre">fit</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#torch_molecule.datasets.constant.SMILESDataset" title="torch_molecule.datasets.constant.SMILESDataset">SMILESDataset</a></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
 <a class="tm-api-redirect" id="torch_molecule.datasets.load_qm9" href="api/datasets/load_qm9.html#torch_molecule.datasets.load_qm9">load_qm9 reference</a>
 <a class="tm-api-redirect" id="torch_molecule.datasets.load_chembl2k" href="api/datasets/load_chembl2k.html#torch_molecule.datasets.load_chembl2k">load_chembl2k reference</a>
 <a class="tm-api-redirect" id="torch_molecule.datasets.load_broad6k" href="api/datasets/load_broad6k.html#torch_molecule.datasets.load_broad6k">load_broad6k reference</a>

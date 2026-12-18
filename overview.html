@@ -368,34 +368,34 @@ and expose familiar <code class="docutils literal notranslate"><span class="pre"
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Predict molecular properties</p></td>
-<td><p><a class="reference internal" href="api/models/GNNMolecularPredictor.html#torch_molecule.predictor.gnn.modeling_gnn.GNNMolecularPredictor" title="torch_molecule.predictor.gnn.modeling_gnn.GNNMolecularPredictor"><code class="xref py py-class docutils literal notranslate"><span class="pre">GNNMolecularPredictor</span></code></a> or
-<a class="reference internal" href="api/models/GREAMolecularPredictor.html#torch_molecule.predictor.grea.modeling_grea.GREAMolecularPredictor" title="torch_molecule.predictor.grea.modeling_grea.GREAMolecularPredictor"><code class="xref py py-class docutils literal notranslate"><span class="pre">GREAMolecularPredictor</span></code></a></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">GNNMolecularPredictor</span></code> or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">GREAMolecularPredictor</span></code></p></td>
 <td><p>SMILES and property labels</p></td>
 </tr>
 <tr class="row-odd"><td><p>Learn molecular representations</p></td>
-<td><p><a class="reference internal" href="api/models/AttrMaskMolecularEncoder.html#torch_molecule.encoder.attrmask.modeling_attrmask.AttrMaskMolecularEncoder" title="torch_molecule.encoder.attrmask.modeling_attrmask.AttrMaskMolecularEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AttrMaskMolecularEncoder</span></code></a> or
-<a class="reference internal" href="api/models/GraphMAEMolecularEncoder.html#torch_molecule.encoder.graphmae.modeling_graphmae.GraphMAEMolecularEncoder" title="torch_molecule.encoder.graphmae.modeling_graphmae.GraphMAEMolecularEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphMAEMolecularEncoder</span></code></a></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">AttrMaskMolecularEncoder</span></code> or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">GraphMAEMolecularEncoder</span></code></p></td>
 <td><p>Unlabeled SMILES</p></td>
 </tr>
 <tr class="row-even"><td><p>Learn similarity embeddings</p></td>
-<td><p><a class="reference internal" href="api/models/SANDMolecularEncoder.html#torch_molecule.encoder.sand.modeling_sand.SANDMolecularEncoder" title="torch_molecule.encoder.sand.modeling_sand.SANDMolecularEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">SANDMolecularEncoder</span></code></a></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">SANDMolecularEncoder</span></code></p></td>
 <td><p>SMILES, molecular-pair indices, and similarity labels</p></td>
 </tr>
 <tr class="row-odd"><td><p>Generate from molecular demonstrations</p></td>
-<td><p><a class="reference internal" href="api/models/DemoDiffMolecularGenerator.html#torch_molecule.generator.demodiff.modeling_demodiff.DemoDiffMolecularGenerator" title="torch_molecule.generator.demodiff.modeling_demodiff.DemoDiffMolecularGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">DemoDiffMolecularGenerator</span></code></a></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">DemoDiffMolecularGenerator</span></code></p></td>
 <td><p>SMILES, optional demonstration molecules, and normalized scores</p></td>
 </tr>
 <tr class="row-even"><td><p>Generate with masked sequence diffusion</p></td>
-<td><p><a class="reference internal" href="api/models/GenMolMolecularGenerator.html#torch_molecule.generator.genmol.modeling_genmol.GenMolMolecularGenerator" title="torch_molecule.generator.genmol.modeling_genmol.GenMolMolecularGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">GenMolMolecularGenerator</span></code></a></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">GenMolMolecularGenerator</span></code></p></td>
 <td><p>SMILES; an optional scaffold at generation time</p></td>
 </tr>
 <tr class="row-odd"><td><p>Generate toward property values</p></td>
-<td><p><a class="reference internal" href="api/models/GraphDITMolecularGenerator.html#torch_molecule.generator.graph_dit.modeling_graph_dit.GraphDITMolecularGenerator" title="torch_molecule.generator.graph_dit.modeling_graph_dit.GraphDITMolecularGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphDITMolecularGenerator</span></code></a></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphDITMolecularGenerator</span></code></p></td>
 <td><p>SMILES and property labels</p></td>
 </tr>
 <tr class="row-even"><td><p>Use a pretrained checkpoint</p></td>
-<td><p><a class="reference internal" href="api/models/HFPretrainedMolecularEncoder.html#torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder" title="torch_molecule.encoder.pretrained.modeling_pretrained.HFPretrainedMolecularEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">HFPretrainedMolecularEncoder</span></code></a> or
-<a class="reference internal" href="api/models/HFPretrainedMolecularGenerator.html#torch_molecule.generator.pretrained.modeling_pretrained.HFPretrainedMolecularGenerator" title="torch_molecule.generator.pretrained.modeling_pretrained.HFPretrainedMolecularGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">HFPretrainedMolecularGenerator</span></code></a></p></td>
+<td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">HFPretrainedMolecularEncoder</span></code> or
+<code class="xref py py-class docutils literal notranslate"><span class="pre">HFPretrainedMolecularGenerator</span></code></p></td>
 <td><p>A supported Hugging Face checkpoint identifier</p></td>
 </tr>
 </tbody>

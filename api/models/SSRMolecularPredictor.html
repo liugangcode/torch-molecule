@@ -358,58 +358,6 @@
 <p><a class="reference internal" href="#ssrmolecularpredictor-example"><span class="std std-ref">Examples</span></a> · <a class="reference internal" href="#ssrmolecularpredictor-methods"><span class="std std-ref">Methods</span></a></p>
 <section id="constructor">
 <h2>Constructor<a class="headerlink" href="#constructor" title="Link to this heading">¶</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SSRMolecularPredictor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coarse_ratios</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0.8,</span> <span class="pre">0.9]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd_coeff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fine_grained</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_moments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coarse_pool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'mean'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_task</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'regression'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gnn_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gin-virtual'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'batch_norm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph_pooling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sum'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">augmented_feature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_clip_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_lr_scheduler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_criterion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluate_criterion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluate_higher_better</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'SSRMolecularPredictor'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/torch_molecule/predictor/ssr/modeling_ssr.html#SSRMolecularPredictor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor" title="Link to this definition">¶</a></dt>
-<dd><p>This predictor implements a SizeShiftReg model with the GNN.</p>
-<p class="rubric">References</p>
-<ul class="simple">
-<li><p>Paper: SizeShiftReg: a Regularization Method for Improving Size-Generalization in Graph Neural Networks.
-<a class="reference external" href="https://arxiv.org/abs/2207.07888">https://arxiv.org/abs/2207.07888</a></p></li>
-<li><p>Reference Code: <a class="reference external" href="https://github.com/DavideBuffelli/SizeShiftReg/tree/main">https://github.com/DavideBuffelli/SizeShiftReg/tree/main</a></p></li>
-</ul>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>coarse_ratios</strong> (<em>List</em><em>[</em><em>float</em><em>]</em><em>, </em><em>default=</em><em>[</em><em>0.8</em><em>, </em><em>0.9</em><em>]</em>) – List of ratios for graph coarsening. Each ratio determines the percentage of
-nodes to keep in the coarsened graph.</p></li>
-<li><p><strong>cmd_coeff</strong> (<em>float</em><em>, </em><em>default=0.1</em>) – Weight for CMD (Central Moment Discrepancy) loss. Controls the strength of
-the size-shift regularization.</p></li>
-<li><p><strong>fine_grained</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Whether to use fine-grained CMD. When True, matches distributions at a more
-detailed level.</p></li>
-<li><p><strong>n_moments</strong> (<em>int</em><em>, </em><em>default=5</em>) – Number of moments to match in the CMD calculation. Higher values capture
-more complex distribution characteristics.</p></li>
-<li><p><strong>coarse_pool</strong> (<em>str</em><em>, </em><em>default='mean'</em>) – Pooling method for coarsened graphs.</p></li>
-<li><p><strong>num_task</strong> (<em>int</em><em>, </em><em>default=1</em>) – Number of prediction tasks.</p></li>
-<li><p><strong>task_type</strong> (<em>str</em><em>, </em><em>default=&quot;regression&quot;</em>) – Type of prediction task, either “regression” or “classification”.</p></li>
-<li><p><strong>num_layer</strong> (<em>int</em><em>, </em><em>default=5</em>) – Number of GNN layers.</p></li>
-<li><p><strong>hidden_size</strong> (<em>int</em><em>, </em><em>default=300</em>) – Dimension of hidden node features.</p></li>
-<li><p><strong>gnn_type</strong> (<em>str</em><em>, </em><em>default=&quot;gin-virtual&quot;</em>) – Type of GNN architecture to use. One of [“gin-virtual”, “gcn-virtual”, “gin”, “gcn”].</p></li>
-<li><p><strong>drop_ratio</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Dropout probability.</p></li>
-<li><p><strong>norm_layer</strong> (<em>str</em><em>, </em><em>default=&quot;batch_norm&quot;</em>) – Type of normalization layer to use. One of [“batch_norm”, “layer_norm”, “instance_norm”, “graph_norm”, “size_norm”, “pair_norm”].</p></li>
-<li><p><strong>graph_pooling</strong> (<em>str</em><em>, </em><em>default=&quot;sum&quot;</em>) – Method for aggregating node features to graph-level representations. One of [“sum”, “mean”, “max”].</p></li>
-<li><p><strong>augmented_feature</strong> (<em>list</em><em> or </em><em>None</em><em>, </em><em>default=None</em>) – Additional molecular fingerprints to use as features. It will be concatenated with the graph representation after pooling.
-Examples like [“morgan”, “maccs”] or None.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>default=128</em>) – Number of samples per batch for training.</p></li>
-<li><p><strong>epochs</strong> (<em>int</em><em>, </em><em>default=500</em>) – Maximum number of training epochs.</p></li>
-<li><p><strong>loss_criterion</strong> (<em>callable</em><em>, </em><em>optional</em>) – Loss function for training.</p></li>
-<li><p><strong>evaluate_criterion</strong> (<em>str</em><em> or </em><em>callable</em><em>, </em><em>optional</em>) – Metric for model evaluation.</p></li>
-<li><p><strong>evaluate_higher_better</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether higher values of the evaluation metric are better.</p></li>
-<li><p><strong>learning_rate</strong> (<em>float</em><em>, </em><em>default=0.001</em>) – Learning rate for optimizer.</p></li>
-<li><p><strong>grad_clip_value</strong> (<em>float</em><em>, </em><em>optional</em>) – Maximum norm of gradients for gradient clipping.</p></li>
-<li><p><strong>weight_decay</strong> (<em>float</em><em>, </em><em>default=0.0</em>) – L2 regularization strength.</p></li>
-<li><p><strong>patience</strong> (<em>int</em><em>, </em><em>default=50</em>) – Number of epochs to wait for improvement before early stopping.</p></li>
-<li><p><strong>use_lr_scheduler</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Whether to use learning rate scheduler.</p></li>
-<li><p><strong>scheduler_factor</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Factor by which to reduce learning rate when plateau is reached.</p></li>
-<li><p><strong>scheduler_patience</strong> (<em>int</em><em>, </em><em>default=5</em>) – Number of epochs with no improvement after which learning rate will be reduced.</p></li>
-<li><p><strong>verbose</strong> (<em>str</em><em>, </em><em>default=&quot;none&quot;</em>) – Whether to display progress info. Options are: “none”, “progress_bar”, “print_statement”. If any other, “none” is automatically chosen.</p></li>
-<li><p><strong>device</strong> (<em>torch.device</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Device to use for computations.</p></li>
-<li><p><strong>model_name</strong> (<em>str</em><em>, </em><em>default=&quot;SSRMolecularPredictor&quot;</em>) – Name of the model.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="example">
 <span id="ssrmolecularpredictor-example"></span><h2>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
@@ -520,96 +468,18 @@ Examples like [“morgan”, “maccs”] or None.</p></li>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.fit" title="torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a></p></td>
-<td><p>Fit the model to the training data with optional validation set.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.autofit" title="torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.autofit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">autofit</span></code></a></p></td>
-<td><p>Automatically find the best hyperparameters using Optuna optimization.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.predict" title="torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict</span></code></a></p></td>
-<td><p>Make predictions using the fitted model.</p></td>
-</tr>
 </tbody>
 </table>
 </div>
 <p>For shared checkpoint and parameter operations, see <a class="reference internal" href="../base.html"><span class="doc">Base Modules</span></a>.</p>
 <section id="fit">
 <h3>fit<a class="headerlink" href="#fit" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.fit">
-<span class="sig-prename descclassname"><span class="pre">SSRMolecularPredictor.</span></span><span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_unlbl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.fit" title="Link to this definition">¶</a></dt>
-<dd><p>Fit the model to the training data with optional validation set.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X_train</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – Training set input molecular structures as SMILES strings</p></li>
-<li><p><strong>y_train</strong> (<em>Union</em><em>[</em><em>List</em><em>, </em><em>np.ndarray</em><em>]</em>) – Training set target values for property prediction</p></li>
-<li><p><strong>X_val</strong> (<em>List</em><em>[</em><em>str</em><em>]</em><em>, </em><em>optional</em>) – Validation set input molecular structures as SMILES strings.
-If None, training data will be used for validation</p></li>
-<li><p><strong>y_val</strong> (<em>Union</em><em>[</em><em>List</em><em>, </em><em>np.ndarray</em><em>]</em><em>, </em><em>optional</em>) – Validation set target values. Required if X_val is provided</p></li>
-<li><p><strong>X_unlbl</strong> (<em>List</em><em>[</em><em>str</em><em>]</em><em>, </em><em>optional</em>) – Unlabeled set input molecular structures as SMILES strings.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>self</strong> – Fitted estimator</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="GNNMolecularPredictor.html#torch_molecule.predictor.gnn.modeling_gnn.GNNMolecularPredictor" title="torch_molecule.predictor.gnn.modeling_gnn.GNNMolecularPredictor">GNNMolecularPredictor</a></p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="autofit">
 <h3>autofit<a class="headerlink" href="#autofit" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.autofit">
-<span class="sig-prename descclassname"><span class="pre">SSRMolecularPredictor.</span></span><span class="sig-name descname"><span class="pre">autofit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_unlbl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">search_parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_trials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.autofit" title="Link to this definition">¶</a></dt>
-<dd><p>Automatically find the best hyperparameters using Optuna optimization.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X_train</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>)</p></li>
-<li><p><strong>y_train</strong> (<em>List</em><em> | </em><em>ndarray</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>X_val</strong> (<em>List</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>y_val</strong> (<em>List</em><em> | </em><em>ndarray</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>X_unlbl</strong> (<em>List</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>search_parameters</strong> (<em>Dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="../utils.html#torch_molecule.utils.search.ParameterSpec" title="torch_molecule.utils.search.ParameterSpec"><em>ParameterSpec</em></a><em>] </em><em>| </em><em>None</em>)</p></li>
-<li><p><strong>n_trials</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="GNNMolecularPredictor.html#torch_molecule.predictor.gnn.modeling_gnn.GNNMolecularPredictor" title="torch_molecule.predictor.gnn.modeling_gnn.GNNMolecularPredictor"><em>GNNMolecularPredictor</em></a></p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 <section id="predict">
 <h3>predict<a class="headerlink" href="#predict" title="Link to this heading">¶</a></h3>
-<dl class="py method">
-<dt class="sig sig-object py" id="torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.predict">
-<span class="sig-prename descclassname"><span class="pre">SSRMolecularPredictor.</span></span><span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#torch_molecule.predictor.ssr.modeling_ssr.SSRMolecularPredictor.predict" title="Link to this definition">¶</a></dt>
-<dd><p>Make predictions using the fitted model.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>X</strong> (<em>List</em><em>[</em><em>str</em><em>]</em>) – List of SMILES strings to make predictions for</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><dl class="simple">
-<dt>Dictionary containing:</dt><dd><ul class="simple">
-<li><p>’prediction’: Model predictions (shape: [n_samples, n_tasks])</p></li>
-</ul>
-</dd>
-</dl>
-</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Dict[str, np.ndarray]</p>
-</dd>
-</dl>
-</dd></dl>
-
 </section>
 </section>
 </section>
